@@ -19,8 +19,10 @@ def _is_valid_url(url: str) -> bool:
         parts = urlsplit(url)
     except ValueError:
         return False
-    return parts.scheme in ("http", "https") and bool(parts.netloc) and not any(
-        ch.isspace() for ch in url
+    return (
+        parts.scheme in ("http", "https")
+        and bool(parts.netloc)
+        and not any(ch.isspace() for ch in url)
     )
 
 
